@@ -1,0 +1,344 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\emergencystretch}{3em}
+
+% ---------- Code listing style ----------
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  columns=fullflexible
+}
+
+% ---------- Helper: screenshot with placeholder ----------
+% Usage: \screenshot{file name}{caption}{label}
+% If the image is not in the "screenshots" folder yet, a grey box is shown
+% so the report still compiles.
+\newcommand{\screenshot}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{screenshots/#1}{%
+      \includegraphics[width=0.8\textwidth]{screenshots/#1}%
+    }{%
+      \fbox{\parbox[c][6cm][c]{0.75\textwidth}{\centering
+        Screenshot placeholder:\\ \texttt{screenshots/\detokenize{#1}}}}%
+    }
+    \caption{#2}
+    \label{#3}
+  \end{figure}}
+
+% ---------- Your details (edit these) ----------
+\newcommand{\studentname}{Your Full Name}
+\newcommand{\rollno}{Your Roll Number}
+\newcommand{\instructor}{Instructor Name}
+\newcommand{\githublink}{\url{https://github.com/YOUR-USERNAME/pikachu-turtle}}
+
+\begin{document}
+
+% =====================================================
+%                     TITLE PAGE
+% =====================================================
+\begin{titlepage}
+  \centering
+  \vspace*{0.5cm}
+
+  % University logo: put a file called logo.png next to this file
+  \IfFileExists{logo.png}{%
+    \includegraphics[width=4cm]{logo.png}%
+  }{%
+    \fbox{\parbox[c][4cm][c]{4cm}{\centering University\\ Logo}}%
+  }
+
+  \vspace{1cm}
+  {\Large\bfseries University of Kotli\\[2pt] Azad Jammu and Kashmir}\\[6pt]
+  {\large Department of Artificial Intelligence}
+
+  \vspace{2.5cm}
+  {\Large\bfseries Programming for Artificial Intelligence}\\[10pt]
+  {\large Individual Assignment 02}
+
+  \vspace{1.2cm}
+  \rule{0.8\textwidth}{0.6pt}\\[10pt]
+  {\LARGE\bfseries Create Your Own Character:\\[4pt] Pikachu Using Python Turtle}\\[10pt]
+  \rule{0.8\textwidth}{0.6pt}
+
+  \vfill
+
+  \begin{tabular}{ll}
+    \textbf{Submitted by:}  & \studentname \\[4pt]
+    \textbf{Roll No.:}      & \rollno \\[4pt]
+    \textbf{Program:}       & BSAI, 4th Semester (Session 2024--2028) \\[4pt]
+    \textbf{Submitted to:}  & \instructor \\[4pt]
+    \textbf{Due date:}      & 7 December 2026
+  \end{tabular}
+
+  \vspace{1cm}
+\end{titlepage}
+
+% =====================================================
+%                     CONTENTS PAGE
+% =====================================================
+\pagenumbering{roman}
+\tableofcontents
+\vspace{1cm}
+\listoffigures
+\newpage
+\pagenumbering{arabic}
+
+% =====================================================
+%                     REPORT
+% =====================================================
+\section{Introduction}
+The aim of this assignment is to design and animate a unique character with
+the Python \texttt{turtle} module, inspired by a famous cartoon character. I
+chose \textbf{Pikachu}. The program draws Pikachu using only turtle commands,
+animates him continuously, lets the user control him with the keyboard and the
+mouse, and adds sound effects, including his well-known ``Pika Pika'' voice.
+
+The main features of the project are:
+\begin{itemize}
+  \item a Pikachu drawn from circles, ellipses, polygons and lines;
+  \item idle animations: breathing, blinking, tail wagging, ear twitching and a
+        swaying scarf;
+  \item keyboard control with the arrow keys and mouse control by clicking;
+  \item a voice key (\texttt{V}) and two special abilities, \textbf{Thunderbolt}
+        (\texttt{T}) and \textbf{Quick Attack} (\texttt{Q});
+  \item sound effects and a mute key (\texttt{M}).
+\end{itemize}
+
+\section{Study of the Original Character}
+Before coding, I studied the main design features of Pikachu:
+\begin{itemize}
+  \item a round yellow body and a round head;
+  \item long pointed ears with black tips;
+  \item two round red cheeks that store electricity;
+  \item small black eyes with a white shine, a tiny nose and a small mouth;
+  \item a tail shaped like a lightning bolt;
+  \item the abilities he is famous for, such as Thunderbolt and Quick Attack.
+\end{itemize}
+These features decided which shapes I needed and which abilities I should
+implement.
+
+\section{Design and Creative Twist}
+The character is built from simple shapes so that it is easy to understand
+and change. The colours are yellow (\texttt{\#ffd93b}) for the body, red for
+the cheeks, black for the eyes and ear tips, and brown for the base of the tail.
+
+To make the character my own, I added the following:
+\begin{itemize}
+  \item a \textbf{blue scarf} with a white stripe whose loose end sways as
+        Pikachu breathes;
+  \item a background with grass, sun and clouds, and a \textbf{shadow} that
+        shrinks and grows as Pikachu bobs up and down;
+  \item the whole character \textbf{mirrors} when he turns, so his tail always
+        stays behind him;
+  \item the sky \textbf{flashes yellow} and the cheeks glow during Thunderbolt;
+  \item sound effects that are generated by the program itself, so no extra
+        files need to be downloaded.
+\end{itemize}
+
+\screenshot{idle.png}{Pikachu standing idle with his blue scarf.}{fig:idle}
+
+\section{Implementation}
+
+\subsection{Tools and modules}
+The project is written in Python 3. The modules used are \texttt{turtle} for
+drawing and input, \texttt{math} for the sine waves and distances,
+\texttt{random} for lightning, \texttt{wave} and \texttt{struct} to create the
+sound files, \texttt{os}, \texttt{sys} and \texttt{subprocess} to play sound on
+different operating systems, and \texttt{tkinter} to handle window closing.
+
+\subsection{Program structure}
+The code is divided into small functions with comments:
+\begin{itemize}
+  \item \textbf{Drawing helpers}: \texttt{circle()}, \texttt{polygon()},
+        \texttt{ellipse()} and \texttt{stroke()} draw shapes using
+        coordinates relative to Pikachu.
+  \item \textbf{Drawing functions}: \texttt{draw\_tail()}, \texttt{draw\_ear()}, \texttt{draw\_eye()},
+        \texttt{draw\_mouth()}, \texttt{draw\_scarf()} and
+        \texttt{draw\_pikachu()} combine the helpers into the full
+        character.
+  \item \textbf{Logic}: \texttt{update\_state()} changes the position and the
+        timers every frame, and \texttt{render()} redraws the scene.
+  \item \textbf{Input}: key and mouse handlers only change the state; the
+        animation loop does the drawing.
+\end{itemize}
+
+\subsection{Relative coordinates and mirroring}
+All body parts are drawn around the point $(0,0)$. A function \texttt{pt(x, y)}
+converts these to real screen positions by adding Pikachu's position and
+multiplying $x$ by a \texttt{facing} value of $1$ or $-1$. Moving Pikachu
+therefore only means changing two numbers, and mirroring him is free.
+
+\subsection{Animation}
+Smooth animation is created with a game loop. The function \texttt{game\_loop()}
+runs every 40~ms using \texttt{screen.ontimer()}. Each time it increases a frame
+counter, updates the state and redraws everything. The screen's \texttt{tracer}
+is turned off and \texttt{screen.update()} is called once per frame, which avoids
+flicker. The frame counter drives the idle animations with loops, conditions and
+sine waves:
+\begin{itemize}
+  \item \textbf{breathing}: the body bobs up and down using $\sin(\mathrm{frame})$;
+  \item \textbf{blinking}: the eyes close when \texttt{frame \% 70 < 4};
+  \item \textbf{tail wag and scarf sway}: the tail points are shifted by a sine
+        wave, more strongly towards the tip;
+  \item \textbf{ear twitch}: a short twitch happens only in the first part of
+        every 110 frames.
+\end{itemize}
+Loops are also used to draw the lightning bolts, the speed lines, the clouds and
+the sound waves.
+
+\subsection{Controls}
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Input} & \textbf{Action} \\
+    \midrule
+    Arrow keys   & Walk in four directions (hold to keep moving) \\
+    Mouse click  & Pikachu walks smoothly to the clicked position \\
+    \texttt{V}   & Voice: ``Pika Pika!'' with an opening mouth \\
+    \texttt{T}   & Thunderbolt ability \\
+    \texttt{Q}   & Quick Attack ability \\
+    \texttt{M}   & Mute or unmute all sounds \\
+    \bottomrule
+  \end{tabular}
+  \caption{Keyboard and mouse controls.}
+  \label{tab:controls}
+\end{table}
+
+The program keeps a set of the arrow keys that are currently held down
+(\texttt{onkeypress} adds a key, \texttt{onkeyrelease} removes it). Movement is
+applied once per frame, which makes walking smooth. Letter keys are bound in both
+lower and upper case so that they work when Caps Lock is on. Arrow keys cancel a
+mouse walk, and the position is always clamped so that Pikachu stays inside the
+window.
+
+\subsection{Special abilities}
+\paragraph{Thunderbolt (T).} For about 1.3 seconds, jagged yellow lightning bolts
+are drawn in many directions around Pikachu. Each bolt is made of several short
+segments whose direction is randomly changed, so the lightning looks different
+in every frame. A thick yellow line and a thin white line are drawn over each
+other to create a glow. At the same time the cheeks pulse, the sky flashes and a
+thunder sound is played.
+
+\paragraph{Quick Attack (Q).} Pikachu dashes quickly in the direction he is
+facing for a short time while blue-grey speed lines are drawn behind him and a
+whoosh sound plays. The attack cannot be restarted while it is running.
+
+\screenshot{thunderbolt.png}{Thunderbolt ability: lightning, glowing cheeks and a yellow flash.}{fig:thunder}
+\screenshot{quickattack.png}{Quick Attack ability: Pikachu dashes with speed lines.}{fig:quick}
+
+\subsection{Voice and sound effects}
+Pressing \texttt{V} shows ``Pika Pika!'' above Pikachu, opens and closes his mouth
+and plays a sound. The sounds (\texttt{pika.wav}, \texttt{thunder.wav} and
+\texttt{dash.wav}) are generated by the program the first time it runs, using
+sine waves that change pitch (for the voice and the dash) and random noise (for
+thunder). They are saved in a \texttt{sounds} folder. Because the program only
+plays the files that exist, a different recording can be used by replacing
+\texttt{sounds/pika.wav}. Sound is played asynchronously (\texttt{winsound} on
+Windows, \texttt{afplay} on macOS and \texttt{aplay} on Linux) so that the
+animation never freezes.
+
+\screenshot{voice.png}{Voice: ``Pika Pika!'' with an open mouth.}{fig:voice}
+
+\section{How to Run the Program}
+\begin{enumerate}
+  \item Install Python 3 (version 3.8 or newer) from \texttt{python.org}. On
+        Windows, tick \emph{Add Python to PATH} during installation. The
+        \texttt{turtle} module is included.
+  \item Download or clone the project from GitHub:\\
+        \githublink
+  \item Open a terminal in the project folder and run:\\
+        \texttt{python pikachu.py}
+  \item A window opens. Click once inside it if the keys do not respond, then
+        use the controls shown in Table~\ref{tab:controls}.
+\end{enumerate}
+No extra libraries are needed. On Linux, the \texttt{aplay} tool (package
+\texttt{alsa-utils}) is used for sound.
+
+\section{Testing}
+Each feature was tested separately and in combination. Table~\ref{tab:tests}
+shows the results.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}p{4.2cm}p{7.2cm}c@{}}
+    \toprule
+    \textbf{Test} & \textbf{Expected result} & \textbf{Result} \\
+    \midrule
+    Idle                 & Breathing, blinking, tail wag and scarf sway & Pass \\
+    Arrow keys           & Smooth movement; stops at the window limits & Pass \\
+    Hold two arrows      & Diagonal movement & Pass \\
+    Mouse click          & Pikachu walks to the click and turns the right way & Pass \\
+    Key \texttt{V}       & Text, open mouth and sound & Pass \\
+    Key \texttt{T}       & Lightning, flash and thunder sound & Pass \\
+    Key \texttt{Q}       & Dash with speed lines and sound & Pass \\
+    Key \texttt{M}       & Sound off and on, message shown & Pass \\
+    Caps Lock on         & Letter keys still work & Pass \\
+    Closing the window   & No error message in the console & Pass \\
+    \bottomrule
+  \end{tabular}
+  \caption{Test cases and results.}
+  \label{tab:tests}
+\end{table}
+
+\screenshot{mouse.png}{Pikachu walking towards a mouse click.}{fig:mouse}
+
+\section{Challenges and Solutions}
+\begin{description}
+  \item[Flickering.] Redrawing the character with automatic animation made the
+        screen flicker. \emph{Solution:} turn off auto-update with
+        \texttt{tracer(0)} and call \texttt{screen.update()} once per frame.
+  \item[Frozen animation during sound.] A sound that blocks the program stops
+        the animation. \emph{Solution:} play the sound files asynchronously.
+  \item[Jerky movement.] Moving only when a key event arrives gave uneven
+        movement. \emph{Solution:} store the held keys in a set and move once per
+        frame.
+  \item[Turning around.] Drawing a second, mirrored character would duplicate the
+        code. \emph{Solution:} draw everything through \texttt{pt()}, which
+        multiplies $x$ by $\pm 1$.
+  \item[Sound on different computers.] \texttt{winsound} exists only on Windows.
+        \emph{Solution:} choose the player by operating system and ignore errors
+        so the program still runs without sound.
+  \item[Error when the window is closed.] The timer tried to draw after the window
+        was gone. \emph{Solution:} catch \texttt{turtle.Terminator} and
+        \texttt{tkinter.TclError} in the game loop.
+\end{description}
+
+\section{Conclusion}
+The project meets all requirements of the assignment: a Pikachu-inspired
+character with its own twist, animation using loops and conditions, keyboard and
+mouse control, sound effects, and tested behaviour. I learned how a game loop
+works, how to organize drawing code into reusable functions, and how to handle
+user input and timing in Python. In the future, the project could be extended with
+more abilities such as Iron Tail, moving enemies, a score, or background music.
+
+The complete source code is available at: \githublink
+
+% =====================================================
+%                     APPENDIX
+% =====================================================
+\appendix
+\section{Source Code}
+\IfFileExists{pikachu.py}{%
+  \lstinputlisting{pikachu.py}%
+}{%
+  \textit{Upload \texttt{pikachu.py} next to this file to show the code here.}%
+}
+
+\end{document}
