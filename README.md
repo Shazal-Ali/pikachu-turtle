@@ -73,7 +73,7 @@ pikachu-turtle/
 
 ## Author
 
-Your Full Name - BSAI, 4th Semester (Session 2024-2028)
+Shazal Ali - BSAI, 4th Semester (Session 2024-2028)
 
 ## Note
 
